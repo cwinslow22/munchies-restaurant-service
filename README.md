@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Munchies Restaurant Discovery App
+A full-stack Next.js application built for the Eidra Work Test. It features a proxy server to interact with the external Munchies API, an in-memory caching system with TTL, and a responsive frontend following the provided Figma designs.
 
-## Getting Started
+Features
 
-First, run the development server:
+Proxy Architecture: All external API calls are routed through /api/proxy to secure endpoint interactions.
 
-```bash
+In-Memory Caching: Implements a 5-minute TTL cache using the global object to maintain state across hot-reloads during development.
+
+Dynamic Filtering: Category chips allow real-time filtering of restaurant results.
+
+Responsive Design: Grid layout uses auto-fit to support desktop and mobile viewports seamlessly.
+
+Getting Started
+Prerequisites
+Node.js >= 20.9.0 (Required for Next.js)
+
+Installation
+Clone the repository and install dependencies:
+
+Bash
+
+npm install
+Run the development server:
+
+Bash
+
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Access the application: Open http://localhost:3000 in your browser.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Architectural Trade-offs
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Framework: Used Next.js (App Router) to consolidate the proxy and frontend into a single deployment unit, accelerating bootstrapping speed under the 2-hour constraint.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Caching: Opted for a Map-based global cache over a solution like Redis for development speed and to avoid external infrastructure requirements during the test.
